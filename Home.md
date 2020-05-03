@@ -6,11 +6,11 @@ This is created using all the basic PAAS services of AWS. There is always a requ
 
 Below is the snippet of the code:
 
-`
-import time;
-import random;
-import datetime;  
-import re;
+```
+import time
+import random
+import datetime  
+import re
 import boto3
 import string
 import os
@@ -52,7 +52,7 @@ def sendinfifo(uniqnumber):
     MessageBody=str(uniqnumber),
     MessageGroupId='channelgroup'
     ) 
-`
+```
 
 Explaining the above code.
 
@@ -64,13 +64,16 @@ Explaining the above code.
 
 * #line 30 : to check in the length of generated set and number of iteration of while loop is equal. This also helps in making the id unique
 
-* "sendinfifo" function is used to send the uniquely generated id to SQS queue (FIFO). The queue used here is not a standard queue, but a **FIFO**(First In First Out) with **Content-Based Deduplication** _Enabled_. The reason for doing this is to prevent the id being duplicate. The FIFO queue reads the message inside the and if there is any duplicate data present, it wont be inserted in the queue
+* "sendinfifo" function is used to send the uniquely generated id to SQS queue (FIFO). The queue used here is not a standard queue, but a **FIFO**(First In First Out) with **Content-Based Deduplication** _Enabled_. The reason for doing this is to prevent the id being duplicate. The FIFO queue reads the message inside the and if there is any duplicate data present, it won't be inserted in the queue
 
 * Above 3 points make triply sure that the id generated is unique.
 
 * Also add the **Environment Variables** in your lambda as shown:
 
  ![](https://github.com/tanishk97/UniqueIdGeneration_AWS_CFT/blob/master/ev.PNG)
+
+
+_**Note:- The above code can be written in NodeJS to make it perform faster and efficiently, but python is an easy language to understand and in NodeJS there is Async functionality which would be a completely different topic to explain**_
 
 Alright!, So the above code is just a way to generate the unique id. But how to make it a robust solution that can be used in enterprise-level applications. Below is a Cloudformation Template that you can deploy in your account and it will setup an entire application that will generate unique id and store in SQS queue.
 
@@ -79,6 +82,8 @@ CloudFormation Template [Click here](https://github.com/tanishk97/UniqueIdGenera
 After you download, you will have to enter 1 parameter, i.e Number of ids you might expect at a given time in your queue, or what does your application demands. So if your application requires 1000 ids present in a given point of time then give the input as 1000, so there will be no less than 1000 ids in the queue.
 
 Explaining the entire flow. 
+
+![Please check the project for images](https://raw.githubusercontent.com/tanishk97/UniqueIdGeneration_AWS_CFT/master/architecture.jpg)
 
 Use Case: 1000 ids required. Keeping 2000 id approx in the queue.
 
@@ -89,7 +94,8 @@ Use Case: 1000 ids required. Keeping 2000 id approx in the queue.
 * Lambda B will generate the IDs and store them in the queue. Code snippet and explanation for Lambda B is given above.
 * Please find the code snippet for Lambda A below:
 
-`import boto3
+```
+import boto3
 import os
 
 def lambda_handler(event, context):
@@ -119,5 +125,6 @@ def lambda_handler(event, context):
             InvocationType='Event'
         )
         
-        print(lambda_response)`
+        print(lambda_response)
+```
 
