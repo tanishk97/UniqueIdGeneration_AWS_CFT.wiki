@@ -1,8 +1,10 @@
 Welcome to the UniqueIdGeneration_AWS_CFT wiki!
 
+# Unique id generation and storing it, in AWS!! Cloudformation Template available below
+
 This project helps you to generate unique id and store it in AWS (Amazon Web Services) without using UUID or any other libraries !!
 
-This is created using all the basic PAAS services of AWS. There is always a requirement for many applications to use a random unique id in their flow. Here is a solution I have build which can be used by Serverless or Traditional or in any type of application. This is a simple and very cost-effective( free for most of the use-cases) solution. There is no external libraries used in this code
+This is created using all the basic PAAS services of AWS. There is always a requirement for many applications to use a random unique id in their flow. Here is a solution I have build which can be used by Serverless or Traditional or in any type of application. This is a simple and very cost-effective( free for most of the use-cases) solution. The code is written in python and deployed in AWS Lambda, and the best part is there are no external libraries used. 
 
 Below is the snippet of the code:
 
@@ -77,7 +79,9 @@ _**Note:- The above code can be written in NodeJS to make it perform faster and 
 
 Alright!, So the above code is just a way to generate the unique id. But how to make it a robust solution that can be used in enterprise-level applications. Below is a Cloudformation Template that you can deploy in your account and it will setup an entire application that will generate unique id and store in SQS queue.
 
-CloudFormation Template [Click here](https://github.com/tanishk97/UniqueIdGeneration_AWS_CFT/upload/master) to download
+# CloudFormation Template [Click here](https://github.com/tanishk97/UniqueIdGeneration_AWS_CFT/upload/master) to download
+
+![Please refer the images in the project](https://github.com/tanishk97/UniqueIdGeneration_AWS_CFT/raw/master/cft_parameter.PNG)
 
 After you download, you will have to enter 1 parameter, i.e Number of ids you might expect at a given time in your queue, or what does your application demands. So if your application requires 1000 ids present in a given point of time then give the input as 1000, so there will be no less than 1000 ids in the queue.
 
