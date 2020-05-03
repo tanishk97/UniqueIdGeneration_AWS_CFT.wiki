@@ -1,6 +1,4 @@
-Welcome to the UniqueIdGeneration_AWS_CFT wiki!
-
-# Unique id generation and storing it, in AWS!! Cloudformation Template available below
+# Generating unique id/key in an AWS lambda function(Without library!!). Cloudformation Template available below
 
 This project helps you to generate unique id and store it in AWS (Amazon Web Services) without using UUID or any other libraries !!
 
